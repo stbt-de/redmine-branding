@@ -23,6 +23,13 @@ en:
   field_branding_login_logo: Logo on the login page
 
   field_branding_logo_link: Logo links to
+  field_branding_start_page: Start page for signed-in users
+  field_branding_hidden_menu_items: "Hide: %{menu}"
+  label_branding_menu_top: Top menu
+  label_branding_menu_application: Main menu
+  label_branding_menu_project: Project menu
+  text_branding_hidden_menu_items_hint: Ticked menu items are shown to nobody, not even administrators. The pages stay reachable by their address; permissions and modules do not change.
+  text_branding_start_page_hint: "\"My page\" redirects from the home page straight there and hides the menu item \"Home\". Anonymous visitors still see the home page; the welcome text and news are then no longer reachable for signed-in users."
   field_branding_logo_link_url: Custom address
   label_branding_logo_link_custom: Custom address
   label_branding_logo_link_default: "Default (%{target})"

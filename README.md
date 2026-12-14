@@ -7,6 +7,11 @@ independent of the selected theme:
 - **Logo in the header** before the page title; on mobile before the project selector.
 - **Logo link** – where the logo points to (home, my page, projects or a custom
   address), as a default for everyone and, if they like, per user under *My account*.
+- **Start page** – for signed-in users either Redmine's home page or *My page*: the bare
+  address then redirects there and the menu item *Home* is hidden.
+- **Hide menu items** – tick the items of the top menu, the main menu and the project menu
+  that nobody needs (e.g. *Activity*, *Gantt*, *Calendar*, *News*, *Help*). Items added by
+  other plugins are listed as well.
 - **Logo on the login page** above the form (can be switched off).
 - **Favicon** – replaces the theme's favicon.
 
@@ -57,6 +62,14 @@ Logo link: default "My page" (anonymous visitors go to the home page). A custom
 address may be relative to the installation (`/projects/internal`) or start with
 `https://`. Users can pick home, my page, projects or a custom address of their own
 in their preferences (*My account*); without a valid address the default applies.
+
+Start page: default "Home", as in Redmine itself. With "My page", signed-in users who
+open the bare address land on *My page*; Redmine's welcome text and news are then only
+shown to anonymous visitors.
+
+Hidden menu items are hidden for everyone, administrators included; *Administration* in
+the top menu cannot be hidden. Only the menu item goes away: the page stays reachable by
+its address, and permissions and project modules do not change.
 
 The interface is available in English and German.
 

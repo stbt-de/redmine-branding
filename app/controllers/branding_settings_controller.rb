@@ -35,6 +35,9 @@ class BrandingSettingsController < ApplicationController
     link = params[:logo_link].to_s
     link = RedmineBranding::LogoLink::DEFAULT unless RedmineBranding::LogoLink::CHOICES.include?(link)
     url = params[:logo_link_url].to_s.strip
+    start_page = params[:start_page].to_s
+    # ohne Angabe (ältere Formulare, API-Aufrufe) bleibt die Startseite, wie sie ist
+    start_page = RedmineBranding::StartPage.choice unless RedmineBranding::StartPage::CHOICES.include?(start_page)
 
     if link == 'custom' && !RedmineBranding::LogoLink.valid_url?(url)
       flash[:error] = l(:error_branding_logo_link_url)
@@ -42,7 +45,9 @@ class BrandingSettingsController < ApplicationController
       RedmineBranding::Settings.write(
         'login_logo' => params[:login_logo] == '1' ? '1' : '0',
         'logo_link' => link,
-        'logo_link_url' => url
+        'logo_link_url' => url,
+        'start_page' => start_page,
+        'hidden_menu_items' => hidden_menu_items
       )
       flash[:notice] = l(:notice_successful_update)
     end
@@ -50,6 +55,14 @@ class BrandingSettingsController < ApplicationController
   end
 
   private
+
+  # Angekreuzte Menüpunkte. Ohne das Kennzeichen menu_items (ältere Formulare,
+  # API-Aufrufe) bleibt die Auswahl stehen – ohne Haken käme sonst kein Wert an.
+  def hidden_menu_items
+    return RedmineBranding::MenuItems.hidden if params[:menu_items].blank?
+
+    RedmineBranding::MenuItems.sanitize(params[:hidden_menu_items] || {})
+  end
 
   def max_size_label(kind)
     ActiveSupport::NumberHelper.number_to_human_size(RedmineBranding::Asset.new(kind).max_size, locale: current_language)

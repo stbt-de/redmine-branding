@@ -17,6 +17,8 @@ Logo and favicon for Redmine – managed under *Administration → Branding*, wi
 
 * Logo in the header before the page title (on mobile before the project selector).
 * Logo link: home, my page, projects or a custom address – as a default and, if users like, per user.
+* Start page for signed-in users: Redmine's home page or My page (the bare address then redirects there and the menu item "Home" is hidden).
+* Hide menu items of the top menu, the main menu and the project menu (e.g. Activity, Gantt, Calendar, News, Help).
 * Logo on the login page (can be switched off).
 * Favicon that replaces the theme's.
 
@@ -49,7 +51,7 @@ Restart Redmine. No database migration is needed. Then upload logo and favicon u
 
 ## Plugin version
 
-1.1.0
+1.2.0
 
 ## Redmine compatibility
 

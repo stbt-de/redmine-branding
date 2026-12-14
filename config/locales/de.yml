@@ -23,6 +23,13 @@ de:
   field_branding_login_logo: Logo auf der Anmeldeseite
 
   field_branding_logo_link: Logo verlinkt auf
+  field_branding_start_page: Startseite für angemeldete Benutzer
+  field_branding_hidden_menu_items: "Ausblenden: %{menu}"
+  label_branding_menu_top: Menü oben
+  label_branding_menu_application: Hauptmenü
+  label_branding_menu_project: Projektmenü
+  text_branding_hidden_menu_items_hint: Angekreuzte Menüpunkte sieht niemand mehr, auch Admins nicht. Die Seiten bleiben über ihre Adresse erreichbar; Rechte und Module ändern sich nicht.
+  text_branding_start_page_hint: „Meine Seite“ leitet von der Hauptseite direkt dorthin weiter und blendet den Menüpunkt „Hauptseite“ aus. Besucher ohne Anmeldung sehen weiter die Hauptseite; Willkommenstext und News sind für Angemeldete dann nicht mehr erreichbar.
   field_branding_logo_link_url: Eigene Adresse
   label_branding_logo_link_custom: Eigene Adresse
   label_branding_logo_link_default: "Standard (%{target})"

@@ -53,10 +53,33 @@
       <em class="info"><%= l(:text_branding_logo_link_url_hint) %></em>
     </p>
     <p>
+      <label for="branding_start_page"><%= l(:field_branding_start_page) %></label>
+      <%= select_tag 'start_page',
+            options_for_select(RedmineBranding::StartPage::CHOICES.map { |choice| [RedmineBranding::StartPage.label_for(choice), choice] },
+                               RedmineBranding::StartPage.choice),
+            id: 'branding_start_page' %>
+      <em class="info"><%= l(:text_branding_start_page_hint) %></em>
+    </p>
+    <p>
       <label for="branding_login_logo"><%= l(:field_branding_login_logo) %></label>
       <%= hidden_field_tag 'login_logo', '0', id: nil %>
       <%= check_box_tag 'login_logo', '1', RedmineBranding::Settings.login_logo?, id: 'branding_login_logo' %>
     </p>
+    <%= hidden_field_tag 'menu_items', '1', id: nil %>
+    <% hidden = RedmineBranding::MenuItems.hidden %>
+    <% RedmineBranding::MenuItems::MENUS.each do |menu, label| %>
+      <p id="branding-menu-<%= menu %>">
+        <label><%= l(:field_branding_hidden_menu_items, menu: l(label)) %></label>
+        <% RedmineBranding::MenuItems.items(menu).each do |item| %>
+          <%# eigene Angaben statt Redmines label.inline: Themes richten Labels in .tabular rechtsbündig aus %>
+          <label style="float: none; display: inline-block; width: auto; margin: 0 14px 4px 0 !important; text-align: left; font-weight: normal; white-space: nowrap;">
+            <%= check_box_tag "hidden_menu_items[#{menu}][]", item.name, Array(hidden[menu]).include?(item.name.to_s), id: "branding_hide_#{menu}_#{item.name}" %>
+            <%= RedmineBranding::MenuItems.caption(item) %>
+          </label>
+        <% end %>
+      </p>
+    <% end %>
+    <p><em class="info"><%= l(:text_branding_hidden_menu_items_hint) %></em></p>
     <p>
       <%= submit_tag l(:button_save) %>
     </p>
